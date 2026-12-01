@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
 // added some comments
 const AdminLoans = () => {
   const [loans, setLoans] = useState([]);
@@ -20,7 +21,7 @@ const AdminLoans = () => {
   const fetchLoans = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/loans', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/loans`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -37,7 +38,7 @@ const AdminLoans = () => {
   const fetchBeneficiaries = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/beneficiaries', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/beneficiaries`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -68,7 +69,7 @@ const AdminLoans = () => {
         interest_rate: formData.interest_rate ? parseFloat(formData.interest_rate) : null,
       };
 
-      const res = await fetch('http://localhost:8000/api/admin/loans', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/loans`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -108,7 +109,7 @@ const AdminLoans = () => {
 
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch(`http://localhost:8000/api/admin/loans/${loan.loan_id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/loans/${loan.loan_id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

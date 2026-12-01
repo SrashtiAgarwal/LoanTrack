@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
 
 const AdminAuditLogs = () => {
   const [logs, setLogs] = useState([]);
@@ -9,7 +10,7 @@ const AdminAuditLogs = () => {
   const fetchLogs = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/audit-logs', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/audit-logs`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();

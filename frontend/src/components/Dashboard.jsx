@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from '../api';
 
 const Dashboard = () => {
   const [userName, setUserName] = useState("User");
@@ -27,12 +28,12 @@ const Dashboard = () => {
         const headers = { "Authorization": `Bearer ${token}` };
 
         // 1. Fetch Loans
-        const loansRes = await fetch("http://localhost:8000/api/loans/my-loans", { headers });
+        const loansRes = await fetch(`${API_BASE_URL}/api/loans/my-loans`, { headers });
         const loansData = await loansRes.json();
         const loans = loansData.loans || [];
 
         // 2. Fetch Submissions
-        const subRes = await fetch("http://localhost:8000/api/verification/my-submissions", { headers });
+        const subRes = await fetch(`${API_BASE_URL}/api/verification/my-submissions`, { headers });
         const subData = await subRes.json();
         const submissions = subData.submissions || [];
 

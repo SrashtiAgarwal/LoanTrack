@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
 
 const AdminAnalytics = () => {
   const [analytics, setAnalytics] = useState(null);
@@ -9,7 +10,7 @@ const AdminAnalytics = () => {
     const fetchAnalytics = async () => {
       try {
         const token = localStorage.getItem('access_token');
-        const res = await fetch('http://localhost:8000/api/admin/analytics', {
+        const res = await fetch(`${API_BASE_URL}/api/admin/analytics`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();
@@ -31,7 +32,7 @@ const AdminAnalytics = () => {
     setExporting(true);
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/loans', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/loans`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -76,13 +77,13 @@ const AdminAnalytics = () => {
     setExporting(true);
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/verified-applications', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/verified-applications`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
       const verified = data.submissions || [];
 
-      const resRej = await fetch('http://localhost:8000/api/admin/rejected-applications', {
+      const resRej = await fetch(`${API_BASE_URL}/api/admin/rejected-applications`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const dataRej = await resRej.json();

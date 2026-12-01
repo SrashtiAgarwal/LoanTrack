@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
 
 const AdminUsers = () => {
   const [users, setUsers] = useState([]);
@@ -11,7 +12,7 @@ const AdminUsers = () => {
   const fetchUsers = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/users', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/users`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -33,7 +34,7 @@ const AdminUsers = () => {
     if (!selectedUserForRole || !newRole) return;
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch(`http://localhost:8000/api/admin/users/${selectedUserForRole._id}/role`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/users/${selectedUserForRole._id}/role`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -62,7 +63,7 @@ const AdminUsers = () => {
 
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch(`http://localhost:8000/api/admin/users/${user._id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/users/${user._id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

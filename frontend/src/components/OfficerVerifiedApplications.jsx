@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
+import AiVerification, { AiVerificationBadge } from './AiVerification';
 
 const OfficerVerifiedApplications = () => {
   const [submissions, setSubmissions] = useState([]);
@@ -9,7 +11,7 @@ const OfficerVerifiedApplications = () => {
   const fetchVerifiedApplications = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const response = await fetch('http://localhost:8000/api/officer/verified-applications', {
+      const response = await fetch(`${API_BASE_URL}/api/officer/verified-applications`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -53,7 +55,8 @@ const OfficerVerifiedApplications = () => {
                   <th className="p-4">Store / Bill No.</th>
                   <th className="p-4">Utilized Amount</th>
                   <th className="p-4">Purchase Date</th>
-                  <th className="p-4 text-center">Status</th>
+                  <th className="p-4 text-center">Staff decision</th>
+                  <th className="p-4">AI Review Result</th>
                   <th className="p-4 text-center">Action</th>
                 </tr>
               </thead>
@@ -76,6 +79,7 @@ const OfficerVerifiedApplications = () => {
                         {sub.status}
                       </span>
                     </td>
+                    <td className="p-4"><AiVerificationBadge status={sub.ai_review?.status} /></td>
                     <td className="p-4 text-center">
                       <button
                         onClick={() => setSelectedSub(sub)}
@@ -138,6 +142,8 @@ const OfficerVerifiedApplications = () => {
                 </div>
               )}
             </div>
+
+            <AiVerification review={selectedSub.ai_review} />
 
             {/* Proof Images Buttons */}
             <div className="space-y-2">

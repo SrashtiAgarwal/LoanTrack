@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
+import AiVerification, { AiVerificationBadge } from './AiVerification';
 
 const AdminRejectedApplications = () => {
   const [submissions, setSubmissions] = useState([]);
@@ -10,7 +12,7 @@ const AdminRejectedApplications = () => {
   const fetchRejected = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/rejected-applications', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/rejected-applications`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -88,6 +90,7 @@ const AdminRejectedApplications = () => {
                   <th className="p-4">Amount Claimed</th>
                   <th className="p-4">Rejected By</th>
                   <th className="p-4">Rejection Reason</th>
+                  <th className="p-4">AI Review Result</th>
                   <th className="p-4 text-center">Action</th>
                 </tr>
               </thead>
@@ -115,6 +118,7 @@ const AdminRejectedApplications = () => {
                     <td className="p-4 max-w-xs truncate text-xs text-slate-600">
                       {sub.officer_remark || 'No specific reason recorded.'}
                     </td>
+                    <td className="p-4"><AiVerificationBadge status={sub.ai_review?.status} /></td>
                     <td className="p-4 text-center">
                       <button
                         onClick={() => setSelectedSub(sub)}
@@ -187,6 +191,8 @@ const AdminRejectedApplications = () => {
                 </div>
               </div>
             </div>
+
+            <AiVerification review={selectedSub.ai_review} />
 
             {/* Proof Buttons */}
             <div className="grid grid-cols-2 gap-3">

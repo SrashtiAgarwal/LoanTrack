@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
 
 const OfficerLoans = () => {
   const [loans, setLoans] = useState([]);
@@ -20,7 +21,7 @@ const OfficerLoans = () => {
   const fetchLoans = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const response = await fetch('http://localhost:8000/api/officer/loans', {
+      const response = await fetch(`${API_BASE_URL}/api/officer/loans`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -54,7 +55,7 @@ const OfficerLoans = () => {
         interest_rate: formData.interest_rate ? parseFloat(formData.interest_rate) : null,
       };
 
-      const response = await fetch('http://localhost:8000/api/loans/create', {
+      const response = await fetch(`${API_BASE_URL}/api/loans/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

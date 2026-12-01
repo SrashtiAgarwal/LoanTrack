@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
+import AiVerification, { AiVerificationBadge } from './AiVerification';
 
 const AdminPendingReviews = () => {
   const [submissions, setSubmissions] = useState([]);
@@ -11,7 +13,7 @@ const AdminPendingReviews = () => {
   const fetchPendingReviews = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/pending-reviews', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/pending-reviews`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -35,7 +37,7 @@ const AdminPendingReviews = () => {
     setSubmittingAction(true);
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch(`http://localhost:8000/api/admin/verification-action/${subId}`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/verification-action/${subId}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -97,6 +99,7 @@ const AdminPendingReviews = () => {
                   <th className="p-4">Store / Bill No.</th>
                   <th className="p-4">Utilized Amount</th>
                   <th className="p-4">Purchase Date</th>
+                  <th className="p-4">AI Review Result</th>
                   <th className="p-4 text-center">Action</th>
                 </tr>
               </thead>
@@ -116,6 +119,7 @@ const AdminPendingReviews = () => {
                       ₹{Number(sub.amount_utilized).toLocaleString('en-IN')}
                     </td>
                     <td className="p-4 text-xs text-slate-600">{sub.purchase_date}</td>
+                    <td className="p-4"><AiVerificationBadge status={sub.ai_review?.status} /></td>
                     <td className="p-4 text-center">
                       <button
                         onClick={() => {
@@ -187,6 +191,8 @@ const AdminPendingReviews = () => {
                 </div>
               )}
             </div>
+
+            <AiVerification review={selectedSub.ai_review} />
 
             {/* Proof Documents Section */}
             <div className="space-y-2">

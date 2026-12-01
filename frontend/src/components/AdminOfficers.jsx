@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
 
 const AdminOfficers = () => {
   const [officers, setOfficers] = useState([]);
@@ -17,7 +18,7 @@ const AdminOfficers = () => {
   const fetchOfficers = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/officers', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/officers`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -40,7 +41,7 @@ const AdminOfficers = () => {
     setSubmitting(true);
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:8000/api/admin/officers', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/officers`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -74,7 +75,7 @@ const AdminOfficers = () => {
 
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch(`http://localhost:8000/api/admin/officers/${officer._id}/status`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/officers/${officer._id}/status`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -101,7 +102,7 @@ const AdminOfficers = () => {
 
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch(`http://localhost:8000/api/admin/officers/${officer._id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/officers/${officer._id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

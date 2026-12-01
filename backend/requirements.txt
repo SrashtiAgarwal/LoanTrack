@@ -1,0 +1,12 @@
+bcrypt==5.0.0
+cloudinary==1.47.0
+email-validator==2.4.0
+fastapi==0.165.0
+Pillow==13.0.0
+pydantic==2.14.4
+pymongo==4.20.2
+python-dotenv==1.2.4
+python-jose[cryptography]==3.5.0
+python-multipart==0.0.34
+twilio==9.13.0
+uvicorn==0.55.0

@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { API_BASE_URL } from '../api';
+import { AiVerificationBadge, AiVerificationFindings } from './AiVerification';
 
 const MySubmissions = () => {
   const [submissions, setSubmissions] = useState([]);
@@ -12,7 +14,7 @@ const MySubmissions = () => {
     const fetchSubmissions = async () => {
       try {
         const token = localStorage.getItem("access_token");
-        const response = await fetch("http://localhost:8000/api/verification/my-submissions", {
+        const response = await fetch(`${API_BASE_URL}/api/verification/my-submissions`, {
           headers: { "Authorization": `Bearer ${token}` }
         });
         const data = await response.json();
@@ -57,7 +59,8 @@ const MySubmissions = () => {
                 <th className="p-3 border-b">Date</th>
                 <th className="p-3 border-b">Amount</th>
                 <th className="p-3 border-b">Proofs</th>
-                <th className="p-3 border-b text-center">Status</th>
+                <th className="p-3 border-b">AI Review Result</th>
+                <th className="p-3 border-b">Staff decision</th>
                 <th className="p-3 border-b">Officer Name</th>
                 <th className="p-3 border-b">Remark</th>
               </tr>
@@ -91,8 +94,22 @@ const MySubmissions = () => {
                     )}
                   </td>
 
-                  {/* Status Badge */}
-                  <td className="p-3 text-center">
+                  <td className="min-w-44 space-y-1 p-3 align-top text-xs">
+                    <AiVerificationBadge status={sub.ai_review?.status} />
+                    {Number.isFinite(sub.ai_review?.duration_seconds) && (
+                      <p className="text-gray-600">Checked in {sub.ai_review.duration_seconds} s</p>
+                    )}
+                    {!!sub.ai_review?.findings?.length && (
+                      <details className="text-gray-700">
+                        <summary className="cursor-pointer font-semibold text-blue-700">View AI findings</summary>
+                        <div className="mt-1 break-words">
+                          <AiVerificationFindings findings={sub.ai_review.findings} />
+                        </div>
+                      </details>
+                    )}
+                  </td>
+
+                  <td className="p-3 align-top">
                     <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${
                       sub.status === 'Approved' ? 'bg-green-100 text-green-700' :
                       sub.status === 'Rejected' ? 'bg-red-100 text-red-700' : 

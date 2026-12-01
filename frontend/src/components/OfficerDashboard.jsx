@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { API_BASE_URL } from '../api';
 
 const OfficerDashboard = () => {
   const [officerName, setOfficerName] = useState('Officer');
@@ -25,7 +26,7 @@ const OfficerDashboard = () => {
         const headers = { Authorization: `Bearer ${token}` };
 
         // Real API endpoint call
-        const response = await fetch('http://localhost:8000/api/officer/dashboard-stats', { headers });
+        const response = await fetch(`${API_BASE_URL}/api/officer/dashboard-stats`, { headers });
         const data = await response.json();
 
         if (response.ok) {

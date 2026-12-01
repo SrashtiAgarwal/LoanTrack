@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../api';
 
 const OfficerBeneficiaries = () => {
   const [beneficiaries, setBeneficiaries] = useState([]);
@@ -18,7 +19,7 @@ const OfficerBeneficiaries = () => {
   const fetchBeneficiaries = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const response = await fetch('http://localhost:8000/api/officer/beneficiaries', {
+      const response = await fetch(`${API_BASE_URL}/api/officer/beneficiaries`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -41,7 +42,7 @@ const OfficerBeneficiaries = () => {
     setSubmitting(true);
     try {
       const token = localStorage.getItem('access_token');
-      const response = await fetch('http://localhost:8000/api/officer/beneficiaries', {
+      const response = await fetch(`${API_BASE_URL}/api/officer/beneficiaries`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

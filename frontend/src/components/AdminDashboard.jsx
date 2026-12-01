@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { API_BASE_URL } from '../api';
 
 const AdminDashboard = () => {
   const [adminName, setAdminName] = useState('Admin');
@@ -28,7 +29,7 @@ const AdminDashboard = () => {
     const fetchStats = async () => {
       try {
         const token = localStorage.getItem('access_token');
-        const res = await fetch('http://localhost:8000/api/admin/dashboard-stats', {
+        const res = await fetch(`${API_BASE_URL}/api/admin/dashboard-stats`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();

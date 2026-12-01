@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from '../api';
 
 const MyLoans = () => {
   const [loans, setLoans] = useState([]);
@@ -16,7 +17,7 @@ const MyLoans = () => {
           return;
         }
 
-        const response = await fetch("http://localhost:8000/api/loans/my-loans", {
+        const response = await fetch(`${API_BASE_URL}/api/loans/my-loans`, {
           method: "GET",
           headers: {
             "Authorization": `Bearer ${token}`,
