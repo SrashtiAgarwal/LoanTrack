@@ -38,7 +38,9 @@ function Login() {
         localStorage.setItem("role", userRole);
 
         // 2. Role-based Conditional Redirection
-        if (userRole.toLowerCase() === "officer") {
+        if (userRole.toLowerCase() === "admin") {
+          navigate("/admin/dashboard", { replace: true });
+        } else if (userRole.toLowerCase() === "officer") {
           navigate("/officer/dashboard", { replace: true });
         } else {
           navigate("/dashboard", { replace: true });
@@ -253,6 +255,20 @@ function Login() {
           </button>
 
         </form>
+
+        {/* Quick Credentials Helper */}
+        <div className="mt-5 p-3 rounded-2xl bg-purple-50/70 border border-purple-100 text-center">
+          <span className="text-[11px] font-bold text-purple-900 block mb-1.5">
+            👑 Quick Super Admin Access
+          </span>
+          <button
+            type="button"
+            onClick={() => setFormData({ email: 'admin@loantrack.com', password: 'Admin@123' })}
+            className="text-[11px] font-semibold text-purple-700 bg-white hover:bg-purple-100/60 px-2.5 py-1 rounded-lg border border-purple-200 transition cursor-pointer"
+          >
+            Auto-fill Admin: admin@loantrack.com
+          </button>
+        </div>
 
         {/* Register Link */}
         <div className="mt-7 border-t border-slate-100 pt-6 text-center">

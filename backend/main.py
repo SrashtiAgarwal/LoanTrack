@@ -6,10 +6,15 @@ from routes.verification_routes import router as verification_router
 from fastapi.staticfiles import StaticFiles
 import os
 from routes.officer_routes import router as officer_router
+from routes.admin_routes import router as admin_router, ensure_default_admin
 
 app = FastAPI()
 os.makedirs("uploads", exist_ok=True)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+
+@app.on_event("startup")
+def startup_event():
+    ensure_default_admin()
 
 app.add_middleware(
     CORSMiddleware,
@@ -23,3 +28,4 @@ app.include_router(auth_router)
 app.include_router(loan_router) 
 app.include_router(verification_router)
 app.include_router(officer_router)
+app.include_router(admin_router)

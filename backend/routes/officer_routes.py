@@ -13,13 +13,13 @@ router = APIRouter(prefix="/api/officer", tags=["Officer Portal"])
 
 security = HTTPBearer()
 
-# Helper: Check if logged-in user is an Officer
+# Helper: Check if logged-in user is an Officer or Admin
 def get_current_officer(current_user_id: str = Depends(get_current_user_id)):
     user = users_collection.find_one({"email": current_user_id})
-    if not user or user.get("role") != "Officer":
+    if not user or user.get("role") not in ["Officer", "Admin"]:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Access denied! Officer privileges required."
+            detail="Access denied! Officer or Admin privileges required."
         )
     return current_user_id
 
@@ -145,16 +145,18 @@ def update_verification_status(sub_id: str, action_data: dict, officer_email: st
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid submission ID format!")
 
-    # 🔍 Officer ka email/ID se unka real Name nikalna
+    # 🔍 Officer / Admin ka email/ID se unka real Name & Role nikalna
     officer_user = users_collection.find_one({"email": officer_email})
     officer_name = officer_user.get("name") if officer_user else officer_email
+    officer_role = officer_user.get("role") if officer_user else "Officer"
 
     result = verifications_collection.update_one(
         {"_id": object_id},
         {
             "$set": {
                 "status": new_status, 
-                "reviewed_by": officer_name,  # 👈 Ab yahan email ki jagah officer ka naam save hoga!
+                "reviewed_by": officer_name,
+                "reviewed_by_role": officer_role,
                 "reviewed_at": datetime.utcnow(),
                 "officer_remark": remark
             }

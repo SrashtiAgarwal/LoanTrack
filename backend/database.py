@@ -11,3 +11,5 @@ db = client["LOAN"]
 users_collection = db.users
 loans_collection = db.loans
 verifications_collection=db.verification
+
+# bewakoof
